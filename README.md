@@ -60,6 +60,8 @@ ls -la /dev/nxpnfc*
 i2cdetect -y 1
 ```
 
+Once loaded successfully, the driver creates `/dev/nxpnfc` which can be used by userspace NFC applications.
+
 ## Documentation
 
 - **[PN7160_SETUP_GUIDE.md](PN7160_SETUP_GUIDE.md)**: Complete setup and troubleshooting guide
@@ -68,15 +70,15 @@ i2cdetect -y 1
 ## Repository Structure
 
 ```
-├── nfc/                    # Kernel module source code
-│   ├── common.c           # Common NFC functionality
-│   ├── common.h           # Common header definitions
+├── nfc/                  # Kernel module source code
+│   ├── common.c          # Common NFC functionality
+│   ├── common.h          # Common header definitions
 │   ├── i2c_drv.c         # I2C driver implementation
 │   ├── i2c_drv.h         # I2C driver header
 │   ├── spi_drv.c         # SPI driver (reference)
 │   ├── spi_drv.h         # SPI driver header (reference)
 │   └── Makefile          # NFC module Makefile
-├── pn7160-overlay.dts     # Device tree overlay source
+├── pn7160-overlay.dts    # Device tree overlay source
 ├── Makefile              # Main build configuration
 ├── Kconfig               # Kernel configuration options
 ├── PN7160_SETUP_GUIDE.md # Detailed setup documentation
@@ -89,18 +91,7 @@ i2cdetect -y 1
 - **Architecture**: ARM aarch64 (Raspberry Pi CM4)
 - **Kernel**: 6.12.47+rpt-rpi-v8 (and compatible versions)
 
-## License
-
-GPL v2 - See [LICENSE](LICENSE) file for details.
-
-## Contributing
-
-This is part of the NXPNFCLinux project. Please ensure all changes maintain compatibility with the existing NXP NFC software stack.
-
 ## Troubleshooting
 
 See [PN7160_SETUP_GUIDE.md](PN7160_SETUP_GUIDE.md) for detailed troubleshooting steps.
 
-## Character Device
-
-Once loaded successfully, the driver creates `/dev/nxpnfc` which can be used by userspace NFC applications.
