@@ -1,0 +1,26 @@
+# Build artifacts
+*.ko
+*.o
+*.mod
+*.mod.c
+.*.cmd
+modules.order
+Module.symvers
+.tmp_versions/
+
+# Device tree compiled files
+*.dtbo
+
+# Temporary files
+.lgd-nfy*
+*~
+*.swp
+*.swo
+
+# Editor files
+.vscode/
+.idea/
+
+# Backup files
+*.backup
+*.bak
