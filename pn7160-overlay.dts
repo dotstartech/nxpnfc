@@ -1,0 +1,47 @@
+/dts-v1/;
+/plugin/;
+
+/ {
+    compatible = "brcm,bcm2835";
+
+    fragment@0 {
+        target = <&i2c1>;
+        __overlay__ {
+            #address-cells = <1>;
+            #size-cells = <0>;
+            status = "okay";
+
+            pn7160: pn7160@28 {
+                compatible = "nxp,nxpnfc";
+                reg = <0x28>;
+                interrupt-parent = <&gpio>;
+                interrupts = <23 2>; /* GPIO23, IRQ_TYPE_EDGE_FALLING */
+                nxp,nxpnfc-irq = <&gpio 23 0>;
+                nxp,nxpnfc-ven = <&gpio 24 0>;
+                nxp,nxpnfc-fw-dwnld = <&gpio 25 0>;
+                pinctrl-names = "default";
+                pinctrl-0 = <&pn7160_pins>;
+                status = "okay";
+            };
+        };
+    };
+
+    fragment@1 {
+        target = <&gpio>;
+        __overlay__ {
+            pn7160_pins: pn7160_pins {
+                brcm,pins = <23 24 25>;
+                brcm,function = <0 1 0>; /* input, output, input */
+                brcm,pull = <2 0 0>; /* pull-up, no pull, no pull */
+            };
+        };
+    };
+
+    __overrides__ {
+        i2c_address = <&pn7160>, "reg:0";
+        irq_pin = <&pn7160>, "nxp,nxpnfc-irq:4",
+                  <&pn7160>, "interrupts:0";
+        ven_pin = <&pn7160>, "nxp,nxpnfc-ven:4";
+        fw_dnld_pin = <&pn7160>, "nxp,nxpnfc-fw-dwnld:4";
+    };
+};
